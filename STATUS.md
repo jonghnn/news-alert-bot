@@ -933,6 +933,14 @@ relevance.enabled: false 로 두면 예전 동작(최신순)이 그대로 작동
   묶음 안 기사에는 발행 시각이 없어서(제목·언론사·링크만) 언제 나왔는지 알 수 없음
 - **네이버 API는 실제 키로 미검증** (키가 없어서)
 
+### ⚠️ 2026-12-01: 루틴 세션 시스템 python 으로 `pip install -r requirements.txt` 가 깨짐
+`sgmllib3k`(feedparser 의 필수 의존성, PyPI 에 wheel 없음) 빌드가
+`/usr/lib/python3/dist-packages/setuptools` 의 패치된 `install_lib` 때문에
+`AttributeError: install_layout` 로 실패 — 시스템 전역 python/pip 환경 쪽 문제로 보임
+(이 저장소 코드와 무관). **임시 우회:** `python3 -m venv` 로 새 가상환경을 만들어 그 안에서
+설치하면 문제없이 됨 (확인함). 네트워크 차단과는 별개의 문제이므로 둘 다 안 고쳐지면
+pick 은 항상 0건이다.
+
 ---
 
 ## 11. 다음 할 일
